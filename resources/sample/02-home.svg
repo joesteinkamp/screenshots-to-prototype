@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="375" height="812" viewBox="0 0 375 812">
+  <!-- Background -->
+  <rect width="375" height="812" fill="#0F172A"/>
+
+  <!-- Status bar -->
+  <rect width="375" height="44" fill="#0F172A"/>
+  <text x="187" y="30" text-anchor="middle" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="14" font-weight="600">9:41</text>
+
+  <!-- Header -->
+  <rect width="375" height="100" y="44" fill="#1E293B"/>
+  <text x="32" y="80" fill="#F1F5F9" font-family="system-ui, sans-serif" font-size="24" font-weight="700">Home</text>
+  <text x="32" y="105" fill="#64748B" font-family="system-ui, sans-serif" font-size="14">Welcome back, Alex</text>
+  <!-- Profile avatar -->
+  <circle cx="335" cy="88" r="20" fill="#3B82F6"/>
+  <text x="335" y="94" text-anchor="middle" fill="white" font-family="system-ui, sans-serif" font-size="14" font-weight="600">A</text>
+
+  <!-- Search bar -->
+  <rect x="16" y="160" width="343" height="44" rx="10" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+  <text x="48" y="187" fill="#64748B" font-family="system-ui, sans-serif" font-size="14">Search...</text>
+  <circle cx="36" cy="182" r="8" fill="none" stroke="#64748B" stroke-width="1.5"/>
+
+  <!-- Quick Actions row -->
+  <text x="16" y="240" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="12" font-weight="600" letter-spacing="0.05em">QUICK ACTIONS</text>
+
+  <!-- Action card 1 -->
+  <rect x="16" y="256" width="106" height="80" rx="12" fill="#1E293B"/>
+  <rect x="32" y="272" width="28" height="28" rx="6" fill="#3B82F6"/>
+  <text x="46" y="291" text-anchor="middle" fill="white" font-family="system-ui, sans-serif" font-size="16">+</text>
+  <text x="32" y="320" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="12" font-weight="500">New</text>
+
+  <!-- Action card 2 -->
+  <rect x="134" y="256" width="106" height="80" rx="12" fill="#1E293B"/>
+  <rect x="150" y="272" width="28" height="28" rx="6" fill="#8B5CF6"/>
+  <text x="164" y="290" text-anchor="middle" fill="white" font-family="system-ui, sans-serif" font-size="14">★</text>
+  <text x="150" y="320" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="12" font-weight="500">Favorites</text>
+
+  <!-- Action card 3 -->
+  <rect x="252" y="256" width="106" height="80" rx="12" fill="#1E293B"/>
+  <rect x="268" y="272" width="28" height="28" rx="6" fill="#10B981"/>
+  <text x="282" y="290" text-anchor="middle" fill="white" font-family="system-ui, sans-serif" font-size="14">↗</text>
+  <text x="268" y="320" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="12" font-weight="500">Share</text>
+
+  <!-- Recent section -->
+  <text x="16" y="380" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="12" font-weight="600" letter-spacing="0.05em">RECENT</text>
+
+  <!-- List item 1 -->
+  <rect x="16" y="396" width="343" height="72" rx="10" fill="#1E293B"/>
+  <rect x="32" y="412" width="40" height="40" rx="8" fill="#334155"/>
+  <text x="88" y="428" fill="#F1F5F9" font-family="system-ui, sans-serif" font-size="14" font-weight="500">Project Alpha</text>
+  <text x="88" y="446" fill="#64748B" font-family="system-ui, sans-serif" font-size="12">Updated 2 hours ago</text>
+  <text x="335" y="435" text-anchor="end" fill="#475569" font-family="system-ui, sans-serif" font-size="18">›</text>
+
+  <!-- List item 2 -->
+  <rect x="16" y="480" width="343" height="72" rx="10" fill="#1E293B"/>
+  <rect x="32" y="496" width="40" height="40" rx="8" fill="#334155"/>
+  <text x="88" y="512" fill="#F1F5F9" font-family="system-ui, sans-serif" font-size="14" font-weight="500">Design System</text>
+  <text x="88" y="530" fill="#64748B" font-family="system-ui, sans-serif" font-size="12">Updated yesterday</text>
+  <text x="335" y="519" text-anchor="end" fill="#475569" font-family="system-ui, sans-serif" font-size="18">›</text>
+
+  <!-- List item 3 -->
+  <rect x="16" y="564" width="343" height="72" rx="10" fill="#1E293B"/>
+  <rect x="32" y="580" width="40" height="40" rx="8" fill="#334155"/>
+  <text x="88" y="596" fill="#F1F5F9" font-family="system-ui, sans-serif" font-size="14" font-weight="500">Mobile App v2</text>
+  <text x="88" y="614" fill="#64748B" font-family="system-ui, sans-serif" font-size="12">Updated 3 days ago</text>
+  <text x="335" y="603" text-anchor="end" fill="#475569" font-family="system-ui, sans-serif" font-size="18">›</text>
+
+  <!-- Bottom Nav -->
+  <rect width="375" height="84" y="728" fill="#1E293B"/>
+  <line x1="0" y1="728" x2="375" y2="728" stroke="#334155" stroke-width="1"/>
+
+  <!-- Nav: Home (active) -->
+  <rect x="30" y="740" width="8" height="8" rx="1" fill="#3B82F6" transform="translate(10,0)"/>
+  <rect x="30" y="750" width="8" height="3" rx="1" fill="#3B82F6" transform="translate(10,0)"/>
+  <text x="50" y="775" text-anchor="middle" fill="#3B82F6" font-family="system-ui, sans-serif" font-size="10" font-weight="600">Home</text>
+
+  <!-- Nav: Search -->
+  <circle cx="140" cy="746" r="7" fill="none" stroke="#64748B" stroke-width="1.5"/>
+  <line x1="145" y1="751" x2="150" y2="756" stroke="#64748B" stroke-width="1.5"/>
+  <text x="140" y="775" text-anchor="middle" fill="#64748B" font-family="system-ui, sans-serif" font-size="10">Search</text>
+
+  <!-- Nav: Notifications -->
+  <rect x="222" y="738" width="14" height="16" rx="2" fill="none" stroke="#64748B" stroke-width="1.5"/>
+  <text x="234" y="775" text-anchor="middle" fill="#64748B" font-family="system-ui, sans-serif" font-size="10">Alerts</text>
+
+  <!-- Nav: Settings -->
+  <circle cx="325" cy="746" r="7" fill="none" stroke="#64748B" stroke-width="1.5"/>
+  <circle cx="325" cy="746" r="2" fill="#64748B"/>
+  <text x="325" y="775" text-anchor="middle" fill="#64748B" font-family="system-ui, sans-serif" font-size="10">Settings</text>
+
+  <!-- Home indicator -->
+  <rect x="122" y="790" width="131" height="5" rx="2.5" fill="#334155"/>
+</svg>

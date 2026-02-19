@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="375" height="812" viewBox="0 0 375 812">
+  <!-- Background -->
+  <rect width="375" height="812" fill="#0F172A"/>
+
+  <!-- Status bar -->
+  <rect width="375" height="44" fill="#0F172A"/>
+  <text x="187" y="30" text-anchor="middle" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="14" font-weight="600">9:41</text>
+
+  <!-- Header with back -->
+  <rect width="375" height="56" y="44" fill="#1E293B"/>
+  <text x="40" y="78" fill="#3B82F6" font-family="system-ui, sans-serif" font-size="16">‹ Back</text>
+  <text x="187" y="78" text-anchor="middle" fill="#F1F5F9" font-family="system-ui, sans-serif" font-size="17" font-weight="600">Project Details</text>
+
+  <!-- Hero image area -->
+  <rect x="0" y="100" width="375" height="200" fill="#1E293B"/>
+  <rect x="150" y="170" width="75" height="60" rx="8" fill="#334155"/>
+  <text x="187" y="207" text-anchor="middle" fill="#64748B" font-family="system-ui, sans-serif" font-size="24">▶</text>
+
+  <!-- Project title -->
+  <text x="16" y="336" fill="#F1F5F9" font-family="system-ui, sans-serif" font-size="22" font-weight="700">Project Alpha</text>
+
+  <!-- Tags -->
+  <rect x="16" y="350" width="60" height="24" rx="12" fill="#3B82F6/20"/>
+  <text x="46" y="366" text-anchor="middle" fill="#3B82F6" font-family="system-ui, sans-serif" font-size="11" font-weight="500">Design</text>
+
+  <rect x="84" y="350" width="50" height="24" rx="12" fill="#8B5CF6/20"/>
+  <text x="109" y="366" text-anchor="middle" fill="#8B5CF6" font-family="system-ui, sans-serif" font-size="11" font-weight="500">UI/UX</text>
+
+  <rect x="142" y="350" width="56" height="24" rx="12" fill="#10B981/20"/>
+  <text x="170" y="366" text-anchor="middle" fill="#10B981" font-family="system-ui, sans-serif" font-size="11" font-weight="500">Mobile</text>
+
+  <!-- Description -->
+  <text x="16" y="410" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="14" line-height="1.6">
+    <tspan x="16" dy="0">A comprehensive mobile app redesign</tspan>
+    <tspan x="16" dy="22">focusing on improving user experience</tspan>
+    <tspan x="16" dy="22">and modernizing the visual design.</tspan>
+  </text>
+
+  <!-- Details grid -->
+  <text x="16" y="500" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="12" font-weight="600" letter-spacing="0.05em">DETAILS</text>
+
+  <rect x="16" y="516" width="166" height="72" rx="10" fill="#1E293B"/>
+  <text x="32" y="541" fill="#64748B" font-family="system-ui, sans-serif" font-size="11">Created</text>
+  <text x="32" y="564" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="14" font-weight="500">Jan 15, 2025</text>
+
+  <rect x="194" y="516" width="165" height="72" rx="10" fill="#1E293B"/>
+  <text x="210" y="541" fill="#64748B" font-family="system-ui, sans-serif" font-size="11">Status</text>
+  <text x="210" y="564" fill="#22C55E" font-family="system-ui, sans-serif" font-size="14" font-weight="500">In Progress</text>
+
+  <rect x="16" y="600" width="166" height="72" rx="10" fill="#1E293B"/>
+  <text x="32" y="625" fill="#64748B" font-family="system-ui, sans-serif" font-size="11">Team</text>
+  <text x="32" y="648" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="14" font-weight="500">4 members</text>
+
+  <rect x="194" y="600" width="165" height="72" rx="10" fill="#1E293B"/>
+  <text x="210" y="625" fill="#64748B" font-family="system-ui, sans-serif" font-size="11">Screens</text>
+  <text x="210" y="648" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="14" font-weight="500">12 screens</text>
+
+  <!-- Action bar -->
+  <rect x="16" y="704" width="220" height="48" rx="8" fill="#3B82F6"/>
+  <text x="126" y="733" text-anchor="middle" fill="white" font-family="system-ui, sans-serif" font-size="15" font-weight="600">Open Project</text>
+
+  <rect x="248" y="704" width="48" height="48" rx="8" fill="none" stroke="#334155" stroke-width="1"/>
+  <text x="272" y="733" text-anchor="middle" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="18">↗</text>
+
+  <rect x="308" y="704" width="48" height="48" rx="8" fill="none" stroke="#334155" stroke-width="1"/>
+  <text x="332" y="733" text-anchor="middle" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="16">⋯</text>
+
+  <!-- Home indicator -->
+  <rect x="122" y="790" width="131" height="5" rx="2.5" fill="#334155"/>
+</svg>

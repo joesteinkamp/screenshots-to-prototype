@@ -1,0 +1,769 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =============================================================================
+   Base Layer — global resets and defaults
+   ============================================================================= */
+
+@layer base {
+  body {
+    @apply bg-chrome-950 text-chrome-100 antialiased font-sans;
+    overflow: hidden;
+    user-select: none;
+  }
+
+  /* Light mode overrides */
+  @media (prefers-color-scheme: light) {
+    body {
+      @apply bg-chrome-50 text-chrome-900;
+    }
+  }
+
+  #root {
+    @apply h-screen w-screen;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-chrome-700 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-chrome-600;
+  }
+
+  @media (prefers-color-scheme: light) {
+    ::-webkit-scrollbar-thumb {
+      @apply bg-chrome-300;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      @apply bg-chrome-400;
+    }
+  }
+}
+
+/* =============================================================================
+   Components Layer — reusable design system components
+   ============================================================================= */
+
+@layer components {
+
+  /* ---------------------------------------------------------------------------
+     Hotspot Visual States (SVG overlay rects in edit mode)
+     --------------------------------------------------------------------------- */
+
+  .hotspot {
+    @apply transition-all duration-150;
+    fill: rgba(59, 130, 246, 0.15);
+    stroke: theme('colors.hotspot.light');
+    stroke-width: 1.5;
+    stroke-dasharray: 6 3;
+    cursor: pointer;
+  }
+
+  .hotspot:hover,
+  .hotspot--hovered {
+    fill: rgba(59, 130, 246, 0.25);
+    stroke: theme('colors.hotspot.DEFAULT');
+    stroke-width: 2;
+    stroke-dasharray: none;
+  }
+
+  .hotspot--selected {
+    fill: rgba(59, 130, 246, 0.2);
+    stroke: theme('colors.hotspot.bright');
+    stroke-width: 2;
+    stroke-dasharray: none;
+    filter: drop-shadow(0 0 8px rgba(59, 130, 246, 0.4));
+  }
+
+  .hotspot--linked {
+    fill: rgba(59, 130, 246, 0.12);
+    stroke: theme('colors.hotspot.light');
+    stroke-width: 1.5;
+    stroke-dasharray: 6 3;
+  }
+
+  .hotspot--unlinked {
+    fill: rgba(59, 130, 246, 0.1);
+    stroke: theme('colors.warning.DEFAULT');
+    stroke-width: 1.5;
+    stroke-dasharray: 4 4;
+  }
+
+  /* Hotspot label (text beneath the rect in edit mode) */
+  .hotspot-label {
+    @apply text-2xs font-medium pointer-events-none;
+    fill: theme('colors.chrome.200');
+  }
+
+  /* Warning dot for unlinked hotspots */
+  .hotspot-warning-dot {
+    fill: theme('colors.warning.DEFAULT');
+    r: 4;
+  }
+
+  /* Resize handles for selected hotspots */
+  .hotspot-handle {
+    @apply transition-colors duration-100;
+    fill: white;
+    stroke: theme('colors.hotspot.bright');
+    stroke-width: 1.5;
+    r: 4;
+  }
+
+  .hotspot-handle:hover {
+    fill: theme('colors.hotspot.DEFAULT');
+    stroke: white;
+  }
+
+  /* Drawing preview (dashed rect while user drags to draw) */
+  .hotspot-drawing {
+    fill: rgba(59, 130, 246, 0.1);
+    stroke: theme('colors.hotspot.DEFAULT');
+    stroke-width: 1.5;
+    stroke-dasharray: 8 4;
+  }
+
+  /* Preview mode: invisible hotspots that reveal on hover */
+  .hotspot-preview {
+    fill: transparent;
+    stroke: transparent;
+    cursor: pointer;
+    transition: fill 150ms ease, stroke 150ms ease;
+  }
+
+  .hotspot-preview:hover {
+    fill: rgba(59, 130, 246, 0.15);
+    stroke: rgba(59, 130, 246, 0.4);
+    stroke-width: 2;
+    stroke-dasharray: none;
+  }
+
+  /* Hotspot hint flash animation (shown briefly on first preview screen) */
+  .hotspot-hint {
+    fill: rgba(59, 130, 246, 0.3);
+    stroke: theme('colors.hotspot.DEFAULT');
+    stroke-width: 2;
+    animation: hotspotHint 600ms ease-out forwards;
+  }
+
+  /* ---------------------------------------------------------------------------
+     Drop Zone
+     --------------------------------------------------------------------------- */
+
+  .drop-zone {
+    @apply border-2 border-dashed border-chrome-600 rounded-xl
+           bg-chrome-900/50 transition-all duration-200
+           flex flex-col items-center justify-center gap-4
+           text-chrome-400;
+  }
+
+  .drop-zone:hover,
+  .drop-zone--hover {
+    @apply border-hotspot-light bg-hotspot-fill text-chrome-200;
+  }
+
+  .drop-zone--active {
+    @apply border-hotspot bg-hotspot-fill text-chrome-100 shadow-drop-active;
+    border-style: solid;
+  }
+
+  @media (prefers-color-scheme: light) {
+    .drop-zone {
+      @apply border-chrome-300 bg-chrome-100/50 text-chrome-500;
+    }
+    .drop-zone:hover,
+    .drop-zone--hover {
+      @apply border-blue-400 bg-blue-50 text-chrome-700;
+    }
+    .drop-zone--active {
+      @apply border-blue-500 bg-blue-50 text-chrome-800;
+    }
+  }
+
+  /* ---------------------------------------------------------------------------
+     Progress Bar
+     --------------------------------------------------------------------------- */
+
+  .progress-bar {
+    @apply h-2 w-full bg-chrome-800 rounded-full overflow-hidden;
+  }
+
+  .progress-bar__fill {
+    @apply h-full rounded-full transition-all duration-300 ease-out;
+    background: linear-gradient(
+      90deg,
+      theme('colors.hotspot.DEFAULT'),
+      theme('colors.hotspot.light')
+    );
+  }
+
+  .progress-bar__fill--striped {
+    background-image: linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.1) 25%,
+      transparent 25%,
+      transparent 50%,
+      rgba(255, 255, 255, 0.1) 50%,
+      rgba(255, 255, 255, 0.1) 75%,
+      transparent 75%
+    );
+    background-size: 1rem 1rem;
+    animation: progressStripe 1s linear infinite;
+  }
+
+  @media (prefers-color-scheme: light) {
+    .progress-bar {
+      @apply bg-chrome-200;
+    }
+  }
+
+  /* ---------------------------------------------------------------------------
+     Screen Card (thumbnail in sidebar and analysis grid)
+     --------------------------------------------------------------------------- */
+
+  .screen-card {
+    @apply relative rounded-lg overflow-hidden bg-chrome-800
+           shadow-card transition-all duration-150 cursor-pointer;
+  }
+
+  .screen-card:hover {
+    @apply shadow-card-hover;
+    transform: translateY(-1px);
+  }
+
+  .screen-card--active {
+    @apply ring-2 ring-hotspot shadow-card-hover;
+  }
+
+  .screen-card__badge {
+    @apply absolute top-1.5 right-1.5 px-1.5 py-0.5 text-2xs font-medium
+           rounded-full bg-hotspot/80 text-white;
+  }
+
+  .screen-card__checkmark {
+    @apply absolute inset-0 flex items-center justify-center
+           bg-success/20;
+  }
+
+  .screen-card__checkmark svg {
+    @apply w-8 h-8 text-success animate-checkmark;
+  }
+
+  @media (prefers-color-scheme: light) {
+    .screen-card {
+      @apply bg-white border border-chrome-200;
+    }
+  }
+
+  /* ---------------------------------------------------------------------------
+     Editor Layout
+     --------------------------------------------------------------------------- */
+
+  .editor-sidebar {
+    @apply w-sidebar flex-shrink-0 h-full overflow-y-auto
+           bg-chrome-900 border-r border-chrome-800;
+  }
+
+  .editor-canvas {
+    @apply flex-1 relative overflow-hidden bg-chrome-950;
+  }
+
+  .editor-panel {
+    @apply w-panel flex-shrink-0 h-full overflow-y-auto
+           bg-chrome-900 border-l border-chrome-800
+           animate-slide-in-right;
+  }
+
+  .editor-toolbar {
+    @apply h-toolbar flex items-center gap-2 px-4
+           bg-chrome-900 border-b border-chrome-800;
+  }
+
+  @media (prefers-color-scheme: light) {
+    .editor-sidebar {
+      @apply bg-white border-chrome-200;
+    }
+    .editor-canvas {
+      @apply bg-chrome-100;
+    }
+    .editor-panel {
+      @apply bg-white border-chrome-200;
+    }
+    .editor-toolbar {
+      @apply bg-white border-chrome-200;
+    }
+  }
+
+  /* ---------------------------------------------------------------------------
+     Buttons
+     --------------------------------------------------------------------------- */
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2
+           text-sm font-medium rounded transition-colors duration-150
+           focus:outline-none focus:ring-2 focus:ring-hotspot/50 focus:ring-offset-2
+           focus:ring-offset-chrome-900
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply btn bg-hotspot text-white hover:bg-hotspot-bright active:bg-blue-700;
+  }
+
+  .btn-secondary {
+    @apply btn bg-chrome-700 text-chrome-100 hover:bg-chrome-600 active:bg-chrome-500;
+  }
+
+  .btn-ghost {
+    @apply btn bg-transparent text-chrome-300 hover:bg-chrome-800 hover:text-chrome-100
+           active:bg-chrome-700;
+  }
+
+  .btn-danger {
+    @apply btn bg-danger text-white hover:bg-danger-dark active:bg-red-800;
+  }
+
+  .btn-icon {
+    @apply inline-flex items-center justify-center w-8 h-8 rounded
+           text-chrome-400 hover:text-chrome-100 hover:bg-chrome-800
+           transition-colors duration-150
+           focus:outline-none focus:ring-2 focus:ring-hotspot/50;
+  }
+
+  @media (prefers-color-scheme: light) {
+    .btn {
+      @apply focus:ring-offset-white;
+    }
+    .btn-secondary {
+      @apply bg-chrome-200 text-chrome-800 hover:bg-chrome-300;
+    }
+    .btn-ghost {
+      @apply text-chrome-600 hover:bg-chrome-100 hover:text-chrome-900;
+    }
+    .btn-icon {
+      @apply text-chrome-500 hover:text-chrome-800 hover:bg-chrome-100;
+    }
+  }
+
+  /* ---------------------------------------------------------------------------
+     Toast Notifications
+     --------------------------------------------------------------------------- */
+
+  .toast {
+    @apply flex items-start gap-3
+           px-4 py-3 rounded-lg shadow-panel
+           bg-chrome-800 text-chrome-100 text-sm
+           animate-toast-in;
+    max-width: 24rem;
+  }
+
+  .toast--success {
+    @apply border-l-4 border-success;
+  }
+
+  .toast--error {
+    @apply border-l-4 border-danger;
+  }
+
+  .toast--warning {
+    @apply border-l-4 border-warning;
+  }
+
+  .toast--exiting {
+    @apply animate-toast-out;
+  }
+
+  @media (prefers-color-scheme: light) {
+    .toast {
+      @apply bg-white text-chrome-800 shadow-lg border border-chrome-200;
+    }
+  }
+
+  /* ---------------------------------------------------------------------------
+     Confirm Dialog
+     --------------------------------------------------------------------------- */
+
+  .dialog-backdrop {
+    @apply fixed inset-0 z-40 bg-black/60 flex items-center justify-center
+           animate-fade-in;
+  }
+
+  .dialog {
+    @apply bg-chrome-800 rounded-xl shadow-panel p-6 w-full max-w-md
+           animate-slide-in-up;
+  }
+
+  .dialog__title {
+    @apply text-lg font-semibold text-chrome-100 mb-2;
+  }
+
+  .dialog__message {
+    @apply text-sm text-chrome-400 mb-6;
+  }
+
+  .dialog__actions {
+    @apply flex justify-end gap-3;
+  }
+
+  @media (prefers-color-scheme: light) {
+    .dialog {
+      @apply bg-white;
+    }
+    .dialog__title {
+      @apply text-chrome-900;
+    }
+    .dialog__message {
+      @apply text-chrome-600;
+    }
+  }
+
+  /* ---------------------------------------------------------------------------
+     Settings Panel (API key input, provider cards)
+     --------------------------------------------------------------------------- */
+
+  .settings-input {
+    @apply w-full px-3 py-2 text-sm rounded
+           bg-chrome-800 border border-chrome-700
+           text-chrome-100 placeholder-chrome-500
+           focus:outline-none focus:border-hotspot focus:ring-1 focus:ring-hotspot/50
+           transition-colors duration-150;
+  }
+
+  .settings-input--valid {
+    @apply border-success focus:border-success focus:ring-success/50;
+  }
+
+  .settings-input--invalid {
+    @apply border-danger focus:border-danger focus:ring-danger/50;
+  }
+
+  @media (prefers-color-scheme: light) {
+    .settings-input {
+      @apply bg-white border-chrome-300 text-chrome-900 placeholder-chrome-400;
+    }
+  }
+
+  /* ---------------------------------------------------------------------------
+     Phase Context Badge (shown during analysis)
+     --------------------------------------------------------------------------- */
+
+  .phase-badge {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 text-xs font-medium
+           rounded-full bg-chrome-800 text-chrome-300 border border-chrome-700;
+  }
+
+  .phase-badge--detecting {
+    @apply bg-hotspot/10 text-hotspot-light border-hotspot/30;
+  }
+
+  .phase-badge--mapping {
+    @apply bg-purple-500/10 text-purple-400 border-purple-500/30;
+  }
+
+  @media (prefers-color-scheme: light) {
+    .phase-badge {
+      @apply bg-chrome-100 text-chrome-600 border-chrome-200;
+    }
+    .phase-badge--detecting {
+      @apply bg-blue-50 text-blue-600 border-blue-200;
+    }
+    .phase-badge--mapping {
+      @apply bg-purple-50 text-purple-600 border-purple-200;
+    }
+  }
+
+  /* ---------------------------------------------------------------------------
+     Preview Overlay — full-screen clickable prototype preview
+     --------------------------------------------------------------------------- */
+
+  .preview-overlay {
+    @apply fixed inset-0 z-50 flex items-center justify-center;
+    animation: fadeIn 200ms ease-out;
+  }
+
+  /* Dark backdrop with vignette for presentation feel */
+  .preview-backdrop {
+    @apply absolute inset-0;
+    background: #0B0F19;
+  }
+
+  .preview-backdrop::after {
+    content: '';
+    @apply absolute inset-0;
+    background: radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,0.4) 100%);
+    pointer-events: none;
+  }
+
+  /* Screen indicator pill — top center */
+  .preview-indicator {
+    @apply absolute top-4 left-1/2 z-10 flex items-center gap-2
+           px-4 py-2 rounded-full text-sm
+           select-none pointer-events-none;
+    transform: translateX(-50%);
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+    animation: slideInUp 200ms ease-out;
+  }
+
+  .preview-indicator__name {
+    @apply font-medium text-chrome-100;
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .preview-indicator__index {
+    @apply text-chrome-400 text-xs px-2 py-0.5 rounded-full;
+    background: rgba(255, 255, 255, 0.06);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Back button — top left floating */
+  .preview-back-btn {
+    @apply absolute top-4 left-4 z-10 inline-flex items-center gap-1.5
+           px-3 py-2 rounded-full text-sm font-medium
+           text-chrome-200 transition-all duration-150;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+    animation: slideInUp 200ms ease-out;
+  }
+
+  .preview-back-btn:hover:not(:disabled) {
+    @apply text-white;
+    background: rgba(15, 23, 42, 0.95);
+    border-color: rgba(255, 255, 255, 0.15);
+  }
+
+  .preview-back-btn:disabled {
+    @apply opacity-30 cursor-default;
+  }
+
+  /* Close button — top right */
+  .preview-close-btn {
+    @apply absolute top-4 right-4 z-10 inline-flex items-center justify-center
+           w-10 h-10 rounded-full
+           text-chrome-400 transition-all duration-150;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+    animation: slideInUp 200ms ease-out;
+  }
+
+  .preview-close-btn:hover {
+    @apply text-white;
+    background: rgba(15, 23, 42, 0.95);
+    border-color: rgba(255, 255, 255, 0.15);
+  }
+
+  /* Screenshot display area */
+  .preview-screen {
+    @apply relative z-[1] flex items-center justify-center;
+    padding: 56px 24px 48px;
+    width: 100%;
+    height: 100%;
+  }
+
+  .preview-screen__container {
+    @apply relative;
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  }
+
+  .preview-screen__image {
+    @apply block;
+    max-width: 100%;
+    max-height: calc(100vh - 120px);
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .preview-screen__placeholder {
+    @apply flex items-center justify-center bg-chrome-900;
+    width: 375px;
+    height: 667px;
+  }
+
+  /* No-target hotspots in preview: slightly dimmer hover */
+  .hotspot-preview--no-target {
+    cursor: default;
+  }
+
+  .hotspot-preview--no-target:hover {
+    fill: rgba(245, 158, 11, 0.1);
+    stroke: rgba(245, 158, 11, 0.3);
+  }
+
+  /* Dead-end overlay for preview */
+  .preview-dead-end {
+    @apply fixed z-[60] text-center;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.95);
+    background: rgba(15, 23, 42, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #E2E8F0;
+    padding: 20px 28px;
+    border-radius: 16px;
+    font-size: 14px;
+    line-height: 1.5;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    max-width: 320px;
+  }
+
+  .preview-dead-end--visible {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  /* Bottom hint text */
+  .preview-bottom-hint {
+    @apply absolute bottom-4 left-1/2 z-10 text-xs text-chrome-500
+           select-none pointer-events-none;
+    transform: translateX(-50%);
+    animation: fadeIn 500ms ease-out 500ms both;
+  }
+
+  /* Slide transitions for screen navigation */
+  .animate-slide-from-right {
+    animation: slideFromRight 300ms ease-out;
+  }
+
+  .animate-slide-from-left {
+    animation: slideFromLeft 300ms ease-out;
+  }
+
+  @keyframes slideFromRight {
+    from { transform: translateX(40px); opacity: 0; }
+    to   { transform: translateX(0);    opacity: 1; }
+  }
+
+  @keyframes slideFromLeft {
+    from { transform: translateX(-40px); opacity: 0; }
+    to   { transform: translateX(0);     opacity: 1; }
+  }
+
+  /* Mobile adjustments for preview */
+  @media (max-width: 640px) {
+    .preview-screen {
+      padding: 48px 8px 40px;
+    }
+    .preview-screen__image {
+      max-height: calc(100vh - 96px);
+    }
+    .preview-indicator {
+      @apply text-xs px-3 py-1.5;
+    }
+    .preview-indicator__name {
+      max-width: 140px;
+    }
+    .preview-back-btn {
+      @apply text-xs px-2.5 py-1.5;
+    }
+    .preview-close-btn {
+      @apply w-8 h-8;
+    }
+    .preview-bottom-hint {
+      @apply hidden;
+    }
+  }
+}
+
+/* =============================================================================
+   Utilities Layer — cursor states and interaction helpers
+   ============================================================================= */
+
+@layer utilities {
+
+  /* Cursor classes for hotspot interaction states */
+  .cursor-draw {
+    cursor: crosshair;
+  }
+
+  .cursor-move-hotspot {
+    cursor: move;
+  }
+
+  .cursor-resize-nw {
+    cursor: nw-resize;
+  }
+
+  .cursor-resize-n {
+    cursor: n-resize;
+  }
+
+  .cursor-resize-ne {
+    cursor: ne-resize;
+  }
+
+  .cursor-resize-e {
+    cursor: e-resize;
+  }
+
+  .cursor-resize-se {
+    cursor: se-resize;
+  }
+
+  .cursor-resize-s {
+    cursor: s-resize;
+  }
+
+  .cursor-resize-sw {
+    cursor: sw-resize;
+  }
+
+  .cursor-resize-w {
+    cursor: w-resize;
+  }
+
+  .cursor-grab {
+    cursor: grab;
+  }
+
+  .cursor-grabbing {
+    cursor: grabbing;
+  }
+}
+
+/* =============================================================================
+   Reduced Motion — respect user preference
+   ============================================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

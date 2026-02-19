@@ -1,0 +1,240 @@
+{
+  "version": 1,
+  "screens": [
+    {
+      "id": "screen-login",
+      "name": "Login",
+      "filePath": "01-login.svg",
+      "width": 375,
+      "height": 812,
+      "order": 0
+    },
+    {
+      "id": "screen-home",
+      "name": "Home",
+      "filePath": "02-home.svg",
+      "width": 375,
+      "height": 812,
+      "order": 1
+    },
+    {
+      "id": "screen-settings",
+      "name": "Settings",
+      "filePath": "03-settings.svg",
+      "width": 375,
+      "height": 812,
+      "order": 2
+    },
+    {
+      "id": "screen-profile",
+      "name": "Profile",
+      "filePath": "04-profile.svg",
+      "width": 375,
+      "height": 812,
+      "order": 3
+    },
+    {
+      "id": "screen-detail",
+      "name": "Project Details",
+      "filePath": "05-detail.svg",
+      "width": 375,
+      "height": 812,
+      "order": 4
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "hs-login-signin",
+      "screenId": "screen-login",
+      "label": "Sign In Button",
+      "bbox": [0.085, 0.653, 0.915, 0.712],
+      "targetScreenId": "screen-home",
+      "confidence": 0.95,
+      "source": "ai"
+    },
+    {
+      "id": "hs-login-google",
+      "screenId": "screen-login",
+      "label": "Continue with Google",
+      "bbox": [0.085, 0.798, 0.915, 0.852],
+      "targetScreenId": "screen-home",
+      "confidence": 0.88,
+      "source": "ai"
+    },
+    {
+      "id": "hs-login-create",
+      "screenId": "screen-login",
+      "label": "Create Account Link",
+      "bbox": [0.387, 0.897, 0.613, 0.920],
+      "targetScreenId": null,
+      "confidence": 0.82,
+      "source": "ai"
+    },
+    {
+      "id": "hs-home-profile-avatar",
+      "screenId": "screen-home",
+      "label": "Profile Avatar",
+      "bbox": [0.84, 0.084, 0.947, 0.133],
+      "targetScreenId": "screen-profile",
+      "confidence": 0.92,
+      "source": "ai"
+    },
+    {
+      "id": "hs-home-search",
+      "screenId": "screen-home",
+      "label": "Search Bar",
+      "bbox": [0.043, 0.197, 0.957, 0.251],
+      "targetScreenId": null,
+      "confidence": 0.85,
+      "source": "ai"
+    },
+    {
+      "id": "hs-home-new-action",
+      "screenId": "screen-home",
+      "label": "New Action Card",
+      "bbox": [0.043, 0.315, 0.325, 0.414],
+      "targetScreenId": null,
+      "confidence": 0.80,
+      "source": "ai"
+    },
+    {
+      "id": "hs-home-project-alpha",
+      "screenId": "screen-home",
+      "label": "Project Alpha",
+      "bbox": [0.043, 0.488, 0.957, 0.576],
+      "targetScreenId": "screen-detail",
+      "confidence": 0.93,
+      "source": "ai"
+    },
+    {
+      "id": "hs-home-design-system",
+      "screenId": "screen-home",
+      "label": "Design System",
+      "bbox": [0.043, 0.591, 0.957, 0.680],
+      "targetScreenId": "screen-detail",
+      "confidence": 0.91,
+      "source": "ai"
+    },
+    {
+      "id": "hs-home-mobile-app",
+      "screenId": "screen-home",
+      "label": "Mobile App v2",
+      "bbox": [0.043, 0.695, 0.957, 0.783],
+      "targetScreenId": "screen-detail",
+      "confidence": 0.90,
+      "source": "ai"
+    },
+    {
+      "id": "hs-home-nav-settings",
+      "screenId": "screen-home",
+      "label": "Settings Nav Tab",
+      "bbox": [0.80, 0.897, 0.933, 0.963],
+      "targetScreenId": "screen-settings",
+      "confidence": 0.87,
+      "source": "ai"
+    },
+    {
+      "id": "hs-settings-back",
+      "screenId": "screen-settings",
+      "label": "Back Button",
+      "bbox": [0.043, 0.054, 0.213, 0.098],
+      "targetScreenId": "screen-home",
+      "confidence": 0.94,
+      "source": "ai"
+    },
+    {
+      "id": "hs-settings-profile-row",
+      "screenId": "screen-settings",
+      "label": "Profile Row",
+      "bbox": [0.043, 0.182, 0.957, 0.261],
+      "targetScreenId": "screen-profile",
+      "confidence": 0.91,
+      "source": "ai"
+    },
+    {
+      "id": "hs-settings-notifications",
+      "screenId": "screen-settings",
+      "label": "Notifications Toggle",
+      "bbox": [0.80, 0.350, 0.917, 0.382],
+      "targetScreenId": null,
+      "confidence": 0.84,
+      "source": "ai"
+    },
+    {
+      "id": "hs-settings-signout",
+      "screenId": "screen-settings",
+      "label": "Sign Out Button",
+      "bbox": [0.043, 0.875, 0.957, 0.934],
+      "targetScreenId": "screen-login",
+      "confidence": 0.96,
+      "source": "ai"
+    },
+    {
+      "id": "hs-profile-back",
+      "screenId": "screen-profile",
+      "label": "Back Button",
+      "bbox": [0.043, 0.054, 0.213, 0.098],
+      "targetScreenId": "screen-settings",
+      "confidence": 0.94,
+      "source": "ai"
+    },
+    {
+      "id": "hs-profile-edit",
+      "screenId": "screen-profile",
+      "label": "Edit Button",
+      "bbox": [0.84, 0.054, 0.957, 0.098],
+      "targetScreenId": null,
+      "confidence": 0.86,
+      "source": "ai"
+    },
+    {
+      "id": "hs-profile-message",
+      "screenId": "screen-profile",
+      "label": "Message Button",
+      "bbox": [0.043, 0.823, 0.587, 0.877],
+      "targetScreenId": null,
+      "confidence": 0.89,
+      "source": "ai"
+    },
+    {
+      "id": "hs-profile-follow",
+      "screenId": "screen-profile",
+      "label": "Follow Button",
+      "bbox": [0.517, 0.823, 0.957, 0.877],
+      "targetScreenId": null,
+      "confidence": 0.88,
+      "source": "ai"
+    },
+    {
+      "id": "hs-detail-back",
+      "screenId": "screen-detail",
+      "label": "Back Button",
+      "bbox": [0.043, 0.054, 0.213, 0.098],
+      "targetScreenId": "screen-home",
+      "confidence": 0.95,
+      "source": "ai"
+    },
+    {
+      "id": "hs-detail-open",
+      "screenId": "screen-detail",
+      "label": "Open Project Button",
+      "bbox": [0.043, 0.867, 0.631, 0.926],
+      "targetScreenId": null,
+      "confidence": 0.92,
+      "source": "ai"
+    },
+    {
+      "id": "hs-detail-share",
+      "screenId": "screen-detail",
+      "label": "Share Button",
+      "bbox": [0.661, 0.867, 0.789, 0.926],
+      "targetScreenId": null,
+      "confidence": 0.80,
+      "source": "ai"
+    }
+  ],
+  "startScreenId": "screen-login",
+  "settings": {
+    "provider": "gemini"
+  }
+}
