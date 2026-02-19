@@ -10,6 +10,7 @@ interface HotspotOverlayProps {
   onMouseDown?: (e: React.MouseEvent, hotspotId: string) => void;
   onHandleMouseDown?: (e: React.MouseEvent, hotspotId: string, handle: ResizeHandle) => void;
   onClick?: (hotspotId: string) => void;
+  onContextMenu?: (e: React.MouseEvent, hotspotId: string) => void;
 }
 
 const HANDLES: { handle: ResizeHandle; getPos: (x1: number, y1: number, x2: number, y2: number) => [number, number] }[] = [
@@ -43,6 +44,7 @@ export default function HotspotOverlay({
   onMouseDown,
   onHandleMouseDown,
   onClick,
+  onContextMenu,
 }: HotspotOverlayProps) {
   const [x1, y1, x2, y2] = hotspot.bbox;
 
@@ -92,6 +94,7 @@ export default function HotspotOverlay({
         height={ph}
         className={rectClass}
         onMouseDown={(e) => onMouseDown?.(e, hotspot.id)}
+        onContextMenu={(e) => onContextMenu?.(e, hotspot.id)}
         style={{ cursor: 'move' }}
       />
 

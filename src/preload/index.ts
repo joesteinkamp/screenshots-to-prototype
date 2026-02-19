@@ -44,6 +44,10 @@ const api: PreloadApi = {
 
   autoSave: (data) => ipcRenderer.invoke('project:autoSave', data),
 
+  loadSampleProject: () => ipcRenderer.invoke('project:loadSample'),
+
+  openPath: (filePath) => ipcRenderer.invoke('shell:openPath', filePath),
+
   // ---- Event listeners (main → renderer) ----
   // Each returns an unsubscribe function for cleanup.
 

@@ -4,16 +4,22 @@ import { useEffect, useCallback } from 'react';
 // Toast state management
 type ToastType = 'success' | 'error' | 'warning';
 
+interface ToastAction {
+  label: string;
+  onClick: () => void;
+}
+
 interface ToastItem {
   id: number;
   message: string;
   type: ToastType;
   exiting?: boolean;
+  action?: ToastAction;
 }
 
 interface ToastStore {
   toasts: ToastItem[];
-  addToast: (message: string, type?: ToastType) => void;
+  addToast: (message: string, type?: ToastType, action?: ToastAction) => void;
   removeToast: (id: number) => void;
   markExiting: (id: number) => void;
 }
@@ -22,10 +28,10 @@ let nextId = 0;
 
 export const useToastStore = create<ToastStore>((set) => ({
   toasts: [],
-  addToast: (message, type = 'success') => {
+  addToast: (message, type = 'success', action) => {
     const id = nextId++;
     set((state) => ({
-      toasts: [...state.toasts, { id, message, type }],
+      toasts: [...state.toasts, { id, message, type, action }],
     }));
   },
   removeToast: (id) =>
@@ -42,7 +48,8 @@ export const useToastStore = create<ToastStore>((set) => ({
 
 // Convenience function for use outside React
 export const toast = {
-  success: (msg: string) => useToastStore.getState().addToast(msg, 'success'),
+  success: (msg: string, action?: ToastAction) =>
+    useToastStore.getState().addToast(msg, 'success', action),
   error: (msg: string) => useToastStore.getState().addToast(msg, 'error'),
   warning: (msg: string) => useToastStore.getState().addToast(msg, 'warning'),
 };
@@ -90,6 +97,14 @@ function ToastItem({
       className={`toast toast--${t.type} ${t.exiting ? 'toast--exiting' : ''} pointer-events-auto`}
     >
       <span className="flex-1">{t.message}</span>
+      {t.action && (
+        <button
+          onClick={t.action.onClick}
+          className="text-hotspot-light hover:text-hotspot font-medium text-xs whitespace-nowrap ml-2 flex-shrink-0"
+        >
+          {t.action.label}
+        </button>
+      )}
       <button
         onClick={onDismiss}
         className="text-chrome-400 hover:text-chrome-200 transition-colors ml-2 flex-shrink-0"

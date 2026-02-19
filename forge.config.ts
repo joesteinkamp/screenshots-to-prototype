@@ -10,6 +10,7 @@ const config: ForgeConfig = {
     executableName: 'screenshots-to-prototype',
     asar: true,
     icon: 'resources/icon',
+    extraResource: ['resources/sample'],
   },
   makers: [
     new MakerDMG({

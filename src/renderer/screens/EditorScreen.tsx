@@ -1,11 +1,11 @@
-import { useCallback } from 'react';
+import { useCallback, useState } from 'react';
 import { usePrototypeStore } from '../stores/prototype-store';
 import ScreenThumbnailList from '../components/ScreenThumbnailList';
 import PrototypeCanvas from '../components/PrototypeCanvas';
 import PropertiesPanel from '../components/PropertiesPanel';
 import PreviewOverlay from '../components/PreviewOverlay';
 import SettingsPanel from '../components/SettingsPanel';
-import { useState } from 'react';
+import ExportDialog from '../components/ExportDialog';
 
 export default function EditorScreen() {
   const mode = usePrototypeStore((s) => s.mode);
@@ -18,6 +18,7 @@ export default function EditorScreen() {
   const store = usePrototypeStore;
 
   const [showSettings, setShowSettings] = useState(false);
+  const [showExportDialog, setShowExportDialog] = useState(false);
 
   const hotspotCount = Object.keys(hotspots).length;
 
@@ -30,24 +31,35 @@ export default function EditorScreen() {
     store.temporal.getState().redo();
   }, []);
 
-  // Export
-  const handleExport = useCallback(async () => {
-    const project = usePrototypeStore.getState().toProject();
-    try {
-      const filePath = await window.api.exportHtml(project, {
-        format: 'html',
-        jpegQuality: 85,
-      });
-      if (filePath) {
-        const { toast } = await import('../components/Toast');
-        toast.success(`Exported to ${filePath}`);
-      }
-    } catch (err) {
-      if (err instanceof Error && err.message === 'Export cancelled') return;
-      const { toast } = await import('../components/Toast');
-      toast.error(err instanceof Error ? err.message : 'Export failed');
-    }
+  // Export — two-step: dialog first, then actual export
+  const handleExportClick = useCallback(() => {
+    setShowExportDialog(true);
   }, []);
+
+  const handleExport = useCallback(
+    async (opts: { format: 'html' | 'zip'; jpegQuality: number }) => {
+      setShowExportDialog(false);
+      const project = usePrototypeStore.getState().toProject();
+      try {
+        const filePath = await window.api.exportHtml(project, {
+          format: opts.format,
+          jpegQuality: opts.jpegQuality,
+        });
+        if (filePath) {
+          const { toast } = await import('../components/Toast');
+          toast.success(`Exported to ${filePath}`, {
+            label: 'Open',
+            onClick: () => window.api.openPath(filePath),
+          });
+        }
+      } catch (err) {
+        if (err instanceof Error && err.message === 'Export cancelled') return;
+        const { toast } = await import('../components/Toast');
+        toast.error(err instanceof Error ? err.message : 'Export failed');
+      }
+    },
+    []
+  );
 
   const hasSelection = selectedHotspotIds.length > 0;
 
@@ -104,7 +116,7 @@ export default function EditorScreen() {
 
         <div className="flex items-center gap-2">
           {/* Export */}
-          <button onClick={handleExport} className="btn-primary text-xs py-1.5">
+          <button onClick={handleExportClick} className="btn-primary text-xs py-1.5">
             <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
             </svg>
@@ -146,6 +158,15 @@ export default function EditorScreen() {
       {/* Settings modal */}
       {showSettings && (
         <SettingsPanel onClose={() => setShowSettings(false)} />
+      )}
+
+      {/* Export dialog */}
+      {showExportDialog && (
+        <ExportDialog
+          project={usePrototypeStore.getState().toProject()}
+          onExport={handleExport}
+          onCancel={() => setShowExportDialog(false)}
+        />
       )}
     </div>
   );

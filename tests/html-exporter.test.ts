@@ -192,7 +192,8 @@ describe('XSS escaping', () => {
     expect(html).not.toMatch(/onclick="[^"]*<img/);
     expect(html).toContain('&lt;img');
     // Single quotes are escaped so the JS string can't be broken
-    expect(html).not.toMatch(/onclick="[^"]*__navigateTo\('[^']*'[^&]/);
+    // The only literal ' after the opening quote should be the closing ')
+    expect(html).not.toMatch(/onclick="[^"]*__navigateTo\('[^']*'[^)]/);
     // The id attribute also has the injection escaped
     expect(html).toContain('id="screen-s2&#x27;');
   });

@@ -156,6 +156,14 @@ export interface IpcInvokeChannels {
     args: [data: PrototypeProject];
     result: void;
   };
+  'project:loadSample': {
+    args: [];
+    result: PrototypeProject;
+  };
+  'shell:openPath': {
+    args: [filePath: string];
+    result: string; // empty string on success, error message on failure
+  };
 }
 
 /** IPC channels pushed from main to renderer (events via webContents.send) */
@@ -228,6 +236,8 @@ export interface PreloadApi {
   saveProject: (data: PrototypeProject) => Promise<string>;
   loadProject: (filePath: string) => Promise<PrototypeProject>;
   autoSave: (data: PrototypeProject) => Promise<void>;
+  loadSampleProject: () => Promise<PrototypeProject>;
+  openPath: (filePath: string) => Promise<string>;
 
   // Event listeners (main → renderer)
   onProgress: (callback: (event: AIProgressEvent) => void) => () => void;

@@ -1,7 +1,10 @@
 import { useRef, useState, useCallback, useEffect } from 'react';
 import { TransformWrapper, TransformComponent } from 'react-zoom-pan-pinch';
+import { v4 as uuidv4 } from 'uuid';
 import { usePrototypeStore, selectHotspotsForScreen, selectActiveScreen } from '../stores/prototype-store';
 import HotspotOverlay from './HotspotOverlay';
+import ContextMenu from './ContextMenu';
+import type { ContextMenuItem } from './ContextMenu';
 import { useHotspotInteraction } from '../hooks/useHotspotInteraction';
 import type { HotspotInteractionState } from '../stores/prototype-store';
 
@@ -17,6 +20,13 @@ export default function PrototypeCanvas() {
   const imgRef = useRef<HTMLImageElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const [imageDims, setImageDims] = useState<{ width: number; height: number }>({ width: 0, height: 0 });
+
+  // Context menu state
+  const [contextMenu, setContextMenu] = useState<{
+    x: number;
+    y: number;
+    hotspotId: string;
+  } | null>(null);
 
   // Coordinate conversion ref for the interaction hook
   // Use null union type so .current is mutable
@@ -75,6 +85,86 @@ export default function PrototypeCanvas() {
     },
     []
   );
+
+  // Right-click context menu
+  const handleContextMenu = useCallback(
+    (e: React.MouseEvent, hotspotId: string) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const state = usePrototypeStore.getState();
+      if (!state.selectedHotspotIds.includes(hotspotId)) {
+        state.selectHotspot(hotspotId);
+      }
+      setContextMenu({ x: e.clientX, y: e.clientY, hotspotId });
+    },
+    []
+  );
+
+  // Build context menu items
+  const contextMenuItems: ContextMenuItem[] = contextMenu
+    ? (() => {
+        const state = usePrototypeStore.getState();
+        const hotspot = state.hotspots[contextMenu.hotspotId];
+        if (!hotspot) return [];
+        return [
+          {
+            label: 'Set Target...',
+            onClick: () => {
+              state.selectHotspot(contextMenu.hotspotId);
+            },
+          },
+          {
+            label: 'Duplicate',
+            onClick: () => {
+              const newId = uuidv4();
+              const [x1, y1, x2, y2] = hotspot.bbox;
+              const offsetX = 0.02;
+              const offsetY = 0.02;
+              state.addHotspot({
+                ...hotspot,
+                id: newId,
+                bbox: [
+                  Math.min(1, x1 + offsetX),
+                  Math.min(1, y1 + offsetY),
+                  Math.min(1, x2 + offsetX),
+                  Math.min(1, y2 + offsetY),
+                ],
+                label: `${hotspot.label} (copy)`,
+                source: 'manual',
+              });
+              state.selectHotspot(newId);
+            },
+          },
+          {
+            label: 'Select All on Screen',
+            onClick: () => {
+              const screenHotspots = Object.values(state.hotspots).filter(
+                (h) => h.screenId === hotspot.screenId
+              );
+              // Select the first, then toggle the rest
+              if (screenHotspots.length > 0) {
+                state.selectHotspot(screenHotspots[0].id);
+                for (let i = 1; i < screenHotspots.length; i++) {
+                  state.toggleHotspotSelection(screenHotspots[i].id);
+                }
+              }
+            },
+          },
+          { label: '', onClick: () => {}, divider: true },
+          {
+            label: 'Delete',
+            danger: true,
+            onClick: () => {
+              const ids =
+                state.selectedHotspotIds.length > 0
+                  ? state.selectedHotspotIds
+                  : [contextMenu.hotspotId];
+              state.removeHotspots(ids);
+            },
+          },
+        ];
+      })()
+    : [];
 
   if (!activeScreen) {
     return (
@@ -151,6 +241,7 @@ export default function PrototypeCanvas() {
                           onMouseDown={onHotspotMouseDown}
                           onHandleMouseDown={onHandleMouseDown}
                           onClick={mode === 'preview' ? handlePreviewClick : undefined}
+                          onContextMenu={mode === 'edit' ? handleContextMenu : undefined}
                         />
                       ))}
 
@@ -203,6 +294,16 @@ export default function PrototypeCanvas() {
           </>
         )}
       </TransformWrapper>
+
+      {/* Context menu */}
+      {contextMenu && mode === 'edit' && (
+        <ContextMenu
+          x={contextMenu.x}
+          y={contextMenu.y}
+          items={contextMenuItems}
+          onClose={() => setContextMenu(null)}
+        />
+      )}
     </div>
   );
 }

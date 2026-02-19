@@ -430,6 +430,28 @@
   }
 
   /* ---------------------------------------------------------------------------
+     Context Menu
+     --------------------------------------------------------------------------- */
+
+  .context-menu {
+    @apply fixed z-50 bg-chrome-800 border border-chrome-700 rounded-lg shadow-panel
+           py-1 min-w-[160px] animate-fade-in;
+  }
+
+  .context-menu__item {
+    @apply w-full text-left px-3 py-1.5 text-sm text-chrome-200
+           hover:bg-chrome-700 hover:text-chrome-100 transition-colors;
+  }
+
+  .context-menu__item--danger {
+    @apply text-danger-light hover:bg-danger/10 hover:text-danger-light;
+  }
+
+  .context-menu__divider {
+    @apply my-1 border-t border-chrome-700;
+  }
+
+  /* ---------------------------------------------------------------------------
      Settings Panel (API key input, provider cards)
      --------------------------------------------------------------------------- */
 

@@ -1,4 +1,4 @@
-import { ipcMain, dialog, BrowserWindow, nativeImage } from 'electron';
+import { ipcMain, dialog, BrowserWindow, nativeImage, app, shell } from 'electron';
 import fs from 'node:fs';
 import path from 'node:path';
 import { v4 as uuidv4 } from 'uuid';
@@ -221,6 +221,36 @@ export function registerIpcHandlers(): void {
     'project:autoSave',
     async (_event, data: PrototypeProject) => {
       autoSave(data);
+    }
+  );
+
+  // ---- Sample Project ----
+
+  ipcMain.handle('project:loadSample', async (): Promise<PrototypeProject> => {
+    const isDev = !app.isPackaged;
+    const sampleDir = isDev
+      ? path.join(app.getAppPath(), 'resources', 'sample')
+      : path.join(process.resourcesPath, 'sample');
+
+    const projectPath = path.join(sampleDir, 'sample-project.s2p');
+    const project = await loadProject(projectPath);
+
+    // Resolve relative filePaths to absolute paths
+    project.screens = project.screens.map((screen) => ({
+      ...screen,
+      filePath: path.resolve(sampleDir, screen.filePath),
+    }));
+
+    setWindowTitle('Sample Project');
+    return project;
+  });
+
+  // ---- Shell ----
+
+  ipcMain.handle(
+    'shell:openPath',
+    async (_event, filePath: string): Promise<string> => {
+      return shell.openPath(filePath);
     }
   );
 }

@@ -141,6 +141,20 @@ export default function WelcomeScreen() {
     });
   }, [screens, keyStatus, provider, apiKey, store]);
 
+  // Load bundled sample project
+  const handleLoadSample = useCallback(async () => {
+    setError(null);
+    setIsLoading(true);
+    try {
+      const project = await window.api.loadSampleProject();
+      store.loadProject(project);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to load sample project');
+    } finally {
+      setIsLoading(false);
+    }
+  }, [store]);
+
   const currentProvider = PROVIDERS.find((p) => p.id === provider)!;
   const canAnalyze = screens.length > 0 && keyStatus === 'valid';
 
@@ -308,6 +322,13 @@ export default function WelcomeScreen() {
           className="btn-secondary"
         >
           Settings
+        </button>
+        <button
+          onClick={handleLoadSample}
+          disabled={isLoading}
+          className="btn-ghost"
+        >
+          Try with sample
         </button>
         <button
           onClick={handleAnalyze}
